@@ -69,6 +69,7 @@
   },
   "scripts": {
     "test": "node test/core.test.mjs",
+    "premerge": "node scripts/pre-merge.mjs",
     "prepack": "npm test"
   },
   "publishConfig": {
