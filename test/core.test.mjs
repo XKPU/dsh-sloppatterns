@@ -19,8 +19,8 @@ import {
 } from '../lib/core.js'
 import { scanPathJson, scanPathText } from '../lib/scan.js'
 
-assert.equal(meta.version, '1.9.0')
-assert.equal(meta.patterns, 562)
+assert.equal(meta.version, '1.12.0')
+assert.equal(meta.patterns, 575)
 assert.equal(meta.rules, 104)
 assert.equal(meta.checked, 101)
 
@@ -36,7 +36,7 @@ const oversized = checkDesignText('x'.repeat(300001))
 assert.match(oversized, /more than 300 KB/)
 
 const all = listPatternsText()
-assert.match(all, /562 patterns\./)
+assert.match(all, /575 patterns\./)
 const behavioral = listPatternsText('behavioral')
 assert.ok(!behavioral.includes('\tsurface\t') && behavioral.endsWith('patterns.'))
 
@@ -45,7 +45,7 @@ assert.match(search, /A10\tgradient-text-headline/)
 
 const review = JSON.parse(reviewPatternsJson('password change email', { limit: 4 }))
 assert.equal(review.count, 4)
-assert.equal(review.reviewable, 461)
+assert.equal(review.reviewable, 474)
 assert.equal(review.patterns[0].code, 'B283')
 assert.ok(review.patterns.every((p) => p.code !== 'A1'))
 assert.equal(JSON.parse(reviewPatternsJson('password change email', { limit: 99 })).count, 20)
@@ -53,7 +53,7 @@ assert.equal(JSON.parse(reviewPatternsJson('password change email', { limit: 0 }
 assert.equal(JSON.parse(reviewPatternsJson('password change email', { track: 'surface' }))
   .patterns.every((p) => p.track === 'surface'), true)
 assert.match(reviewPatternsText('password change email'), /Call slop_get_pattern with the id/)
-assert.match(reviewPatternsText('zzzz'), /No match among the 461 patterns/)
+assert.match(reviewPatternsText('zzzz'), /No match among the 474 patterns/)
 assert.equal(reviewPatternsText(''), 'Empty query.')
 
 const oversight = getPatternText('stop-doesnt-stop')
@@ -74,7 +74,7 @@ assert.match(whyText('a1'), /WHY|Tailwind|trained|indigo/i)
 assert.match(whyText('nope'), /No pattern "nope"/)
 
 const changelog = changelogText()
-assert.match(changelog, /Slop Patterns v1\.9\.0/)
+assert.match(changelog, /Slop Patterns v1\.12\.0/)
 assert.match(changelog, /B263 Stop Doesn't Stop/)
 assert.match(changelog, /\+ B283 Account Changes Without Proof/)
 assert.match(changelog, /Versioning:/)
@@ -103,7 +103,7 @@ assert.match(oversizedJson.error, /more than 300 KB/)
 
 const listJsonText = listPatternsJson()
 const listJson = JSON.parse(listJsonText)
-assert.equal(listJson.length, 562)
+assert.equal(listJson.length, 575)
 assert.ok(listJson.every((p) => p.code && p.id && p.url))
 assert.ok(JSON.parse(listPatternsJson('behavioral')).every((p) => p.track === 'behavioral'))
 

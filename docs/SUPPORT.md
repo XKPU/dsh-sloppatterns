@@ -1,6 +1,6 @@
 # 支持
 
-插件的一般说明见 [README.md](README.md)。
+插件的一般说明见 [README.md](../README.md)。
 
 ## 目录
 
