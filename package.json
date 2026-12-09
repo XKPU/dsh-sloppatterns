@@ -1,6 +1,6 @@
 {
   "name": "dsh-sloppatterns",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Offline Slop Patterns checks for DeepSeek Harness: native dsh tools for snippets, local HTML folders and the vendored taxonomy.",
   "repository": {
     "type": "git",
@@ -47,8 +47,10 @@
     "icon.svg",
     "README.md",
     "CHANGELOG.md",
-    "SECURITY.md",
-    "SUPPORT.md",
+    "docs/CHANGELOG.md",
+    "docs/CHANGELOG/",
+    "docs/SECURITY.md",
+    "docs/SUPPORT.md",
     "LICENSE"
   ],
   "dsh": {

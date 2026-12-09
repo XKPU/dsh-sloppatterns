@@ -18,6 +18,7 @@
 - [提供的工具](#提供的工具)
 - [隐私](#隐私)
 - [反馈与安全](#反馈与安全)
+- [更新日志](#更新日志)
 - [卸载](#卸载)
 - [归属](#归属)
 - [许可](#许可)
@@ -28,7 +29,7 @@
 - **原生工具**：注册 8 个 `slop_*` 工具，覆盖片段检查、目录扫描、浏览、搜索、人工复核检索、详情与版本查询。
 - **可检查片段、文件与整个目录**：`slop_check_design` 接收 CSS/HTML/JSX 片段，`slop_scan_path` 递归扫描本地
   HTML 目录并内联本地样式表。
-- **模型友好的返回**：所有工具返回均为英文，不含中文字符，~~避免部分模型提供商因中文内容触发风控~~。
+- **模型友好的返回**：所有工具返回均为英文。
 
 ## 安装
 
@@ -90,7 +91,7 @@ Agent 会返回命中的模式编号、证据和修复建议。想先了解规�
 
 ### 核对无法自动检测的模式
 
-规则检查覆盖不到 461 条需要成页渲染或人工判断的模式。让 Agent 按场景检索：
+规则检查覆盖不到 474 条需要成页渲染或人工判断的模式。让 Agent 按场景检索：
 
 > 用 `slop_review_patterns` 查一下「修改密码、换绑邮箱」相关的复核项，挑最相关的几条，
 > 再用 `slop_get_pattern` 把修复建议和人工核对步骤列出来。
@@ -111,21 +112,14 @@ Agent 会返回命中的模式编号、证据和修复建议。想先了解规�
 | `slop_scan_path` | 递归扫描本地 HTML 文件或目录，内联本地样式表，返回逐文件命中、干净数、跳过原因与 graded 汇总；支持 `format`、`strict` 与 `maxFiles`。 |
 | `slop_list_patterns` | 列出完整分类（code、id、名称、一句话描述），可按 `surface` / `behavioral` 过滤；支持 `format`。 |
 | `slop_search_patterns` | 自然语言搜索，例如 `gradient headline`。 |
-| `slop_review_patterns` | 只在无法自动检测的 461 条模式中按关键词检索（如 `password change`、`subagent approval`），返回精简的排序清单，便于继续用 `slop_get_pattern` 取修复建议与人工核对步骤；支持 `track`、`limit` 与 `format`。 |
+| `slop_review_patterns` | 只在无法自动检测的条模式中按关键词检索（如 `password change`、`subagent approval`），返回精简的排序清单，便于继续用 `slop_get_pattern` 取修复建议与人工核对步骤；支持 `track`、`limit` 与 `format`。 |
 | `slop_get_pattern` | 按 id 或 code 查看单条模式全文：表现、为什么工具会产出它、影响谁、怎么修、来源。 |
 | `slop_why` | 只返回某条模式的成因解释。 |
 | `slop_changelog` | 库版本、发布记录与版本规则。 |
 
 `slop_check_design` 与 `slop_scan_path` 覆盖 104 条代码规则中带有机械判定特征的 101 条反模式；其余
 条目仍可通过搜索和 `slop_get_pattern` 查看。检查结果会用 `[graded]` 标出 CLI 定义的五个 graded 模式，
-JSON 输出同时包含 `graded`、`strictPass` 与库版本。内置数据为 Slop Patterns **v1.9.0**
-（562 条模式、104 条规则），对应上游 commit `3958bf3`。
-
-v1.8.0 与 v1.9.0 同步了上游 12 条新条目，其中 11 条是 agent 行为与权限类（behavioral）模式，
-1 条是页面类（surface）模式。这些新增条目均为人工判断类，没有机械判定规则，因此不会出现在
-`slop_check_design` 或 `slop_scan_path` 的结果中。想按功能或场景找到它们，用 `slop_review_patterns`
-（它只在无法自动检测的 461 条中检索，默认返回 6 条，每条一行），再用 `slop_get_pattern` 阅读全文；
-也可以用 `slop_search_patterns` 在全部 562 条中搜索。
+JSON 输出同时包含 `graded`、`strictPass` 与库版本。
 
 ## 隐私
 
@@ -134,8 +128,12 @@ v1.8.0 与 v1.9.0 同步了上游 12 条新条目，其中 11 条是 agent 行�
 
 ## 反馈与安全
 
-- 缺陷报告、功能建议与使用问题：见 [SUPPORT.md](SUPPORT.md)。
-- 安全漏洞：请勿公开提交 issue，报告方式见 [SECURITY.md](SECURITY.md)。
+- 缺陷报告、功能建议与使用问题：见 [SUPPORT.md](docs/SUPPORT.md)。
+- 安全漏洞：请勿公开提交 issue，报告方式见 [SECURITY.md](docs/SECURITY.md)。
+
+## 更新日志
+
+各版本的变更记录按版本索引整理，完整历史见[变更日志索引表](docs/CHANGELOG.md)。
 
 ## 卸载
 

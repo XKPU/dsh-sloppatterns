@@ -1,8 +1,8 @@
 # Slop Patterns (vendored)
 
 - Upstream: https://github.com/pavithralamahewa/slop-patterns
-- Commit: 3958bf320f80fa2349db3e51ccc153be452e6872 (2026-11-23)
-- Library version: 1.9.0 (released 2026-11-23)
+- Commit: 4e10c4bbc87dd0428b5b1711e51bfa0c741ec756 (2026-12-08)
+- Library version: 1.12.0 (released 2026-12-08)
 
 Files copied unmodified:
 
