@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [v1.2.2](https://github.com/XKPU/dsh-sloppatterns/compare/v1.2.1...v1.2.2) - 2026-12-14
+
+### Changed
+
+- dsh 宿主兼容范围改为仅设最低 0.2.0（`>=0.2.0`），移除 0.2.3 上限；`peerDependencies` 的 `@deepseek-ai/dsh-tools` 同步调整。
+
 ## [v1.2.1](https://github.com/XKPU/dsh-sloppatterns/compare/v1.2.0...v1.2.1) - 2026-12-09
 
 ### Changed
